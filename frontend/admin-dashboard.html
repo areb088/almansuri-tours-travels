@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Al Mansuri Hind Tours and Travels</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/images/logo.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="admin-shell">
+  <aside class="admin-side">
+    <div class="brand">
+      <img src="assets/images/logo.png" alt="logo">
+      <div class="brand-text">
+        <div class="name">Al Mansuri</div>
+        <div class="tag">Admin Panel</div>
+      </div>
+    </div>
+    <nav class="admin-nav">
+      <a href="#" data-panel="overview">📊&nbsp; Dashboard Overview</a>
+      <a href="#" data-panel="packages">🧳&nbsp; Package Management</a>
+      <a href="#" data-panel="hotels">🏨&nbsp; Hotel Images</a>
+      <a href="#" data-panel="gallery">🖼&nbsp; Gallery Uploads</a>
+      <a href="#" data-panel="reviews">⭐&nbsp; Manage Reviews</a>
+      <a href="#" data-panel="bookings">📅&nbsp; Manage Bookings</a>
+      <a href="#" data-panel="messages">✉️&nbsp; Contact Messages</a>
+      <a href="#" data-panel="settings">⚙️&nbsp; Website Settings</a>
+      <a href="#" data-panel="profile">👤&nbsp; Profile</a>
+      <a href="#" id="logoutBtn">🚪&nbsp; Logout</a>
+    </nav>
+    <div style="margin-top:20px;padding:14px;border-top:1px solid var(--line-soft);">
+      <a href="index.html" target="_blank" style="font-size:.76rem;color:var(--muted);">↗ View public site</a>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <h1 id="admin-page-title">Dashboard Overview</h1>
+      <span style="color:var(--muted);font-size:.82rem;">Signed in as <b style="color:var(--gold-light);">admin</b></span>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="admin-panel" id="panel-overview">
+      <div class="kpi-grid">
+        <div class="kpi-card glass"><div class="n" id="kpi-packages">0</div><div class="l">Active Packages</div></div>
+        <div class="kpi-card glass"><div class="n" id="kpi-bookings">0</div><div class="l">Total Bookings</div></div>
+        <div class="kpi-card glass"><div class="n" id="kpi-reviews">0</div><div class="l">Published Reviews</div></div>
+        <div class="kpi-card glass"><div class="n" id="kpi-messages">0</div><div class="l">Unread Messages</div></div>
+      </div>
+      <div class="admin-card-form glass">
+        <h3>Recent Booking Requests</h3>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Name</th><th>Package</th><th>Phone</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody id="recentBookingsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="admin-panel" id="panel-packages">
+      <div class="admin-card-form glass">
+        <h3 id="pkgFormTitle">Add New Package</h3>
+        <form id="pkgForm">
+          <div class="form-grid">
+            <div class="field"><label>Package Type</label>
+              <select name="type"><option value="umrah">Umrah</option><option value="hajj">Hajj</option></select>
+            </div>
+            <div class="field"><label>Package Name *</label><input required name="name" type="text" placeholder="e.g. Umrah Deluxe 14 Nights"></div>
+            <div class="field"><label>Price (₹) *</label><input required name="price" type="number" min="0" placeholder="85000"></div>
+            <div class="field"><label>Duration *</label><input required name="duration" type="text" placeholder="14 Days / 13 Nights"></div>
+
+            <div class="field"><label>Makkah Hotel Name *</label><input required name="hmName" type="text"></div>
+            <div class="field"><label>Makkah Hotel Rating (1-5)</label><input name="hmRating" type="number" min="1" max="5" value="4"></div>
+            <div class="field full"><label>Makkah Distance from Haram</label><input name="hmDistance" type="text" placeholder="300m from Haram"></div>
+
+            <div class="field"><label>Madinah Hotel Name *</label><input required name="hdName" type="text"></div>
+            <div class="field"><label>Madinah Hotel Rating (1-5)</label><input name="hdRating" type="number" min="1" max="5" value="4"></div>
+            <div class="field full"><label>Madinah Distance from Masjid Nabawi</label><input name="hdDistance" type="text" placeholder="250m from Masjid Nabawi"></div>
+
+            <div class="field full"><label>Flight Details</label><input name="flight" type="text" placeholder="Direct return flights — Mumbai to Jeddah"></div>
+            <div class="field full"><label>Bus / Transfer Details</label><input name="bus" type="text" placeholder="AC luxury coach for all transfers"></div>
+            <div class="field"><label>Meals</label><input name="meals" type="text" placeholder="Breakfast & Dinner"></div>
+            <div class="field"><label>Visa</label><input name="visa" type="text" placeholder="Umrah Visa included"></div>
+            <div class="field"><label>Guide</label><input name="guide" type="text" placeholder="English & Urdu speaking Guide"></div>
+            <div class="field"><label>Ziyarat</label><input name="ziyarat" type="text" placeholder="Full Makkah & Madinah Ziyarat"></div>
+
+            <div class="field full">
+              <label>Package Includes (one per line)</label>
+              <textarea name="includes" placeholder="Return flights&#10;Hotel accommodation&#10;Visa processing"></textarea>
+            </div>
+            <div class="field full">
+              <label>Package Excludes (one per line)</label>
+              <textarea name="excludes" placeholder="Personal expenses&#10;Qurbani&#10;Travel insurance"></textarea>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Package Cover Image</label>
+            <input type="file" accept="image/*" onchange="AdminApp.handlePkgImageUpload(this)">
+            <div id="pkgImagePreview"></div>
+          </div>
+
+          <div style="margin-top:10px;">
+            <label style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-light);display:block;margin-bottom:10px;">Day-Wise Itinerary</label>
+            <div id="itinRows"></div>
+            <button type="button" class="mini-btn" onclick="AdminApp.addItinRow()">+ Add Day</button>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:26px;">
+            <button type="submit" class="btn btn-gold">Save Package</button>
+            <button type="button" id="pkgResetBtn" class="btn btn-outline">Clear Form</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="admin-card-form glass">
+        <h3>All Packages</h3>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Image</th><th>Name</th><th>Type</th><th>Price</th><th>Duration</th><th>Actions</th></tr></thead>
+            <tbody id="packagesTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOTEL IMAGES -->
+    <section class="admin-panel" id="panel-hotels">
+      <div class="admin-card-form glass">
+        <h3>Upload Hotel Images</h3>
+        <p style="color:var(--muted);font-size:.85rem;margin-bottom:16px;">Build a reusable hotel photo library — copy any image URL into a package's cover image, or reference it in package descriptions.</p>
+        <label class="upload-drop">
+          📷 Click to upload hotel photos (JPG/PNG)
+          <input type="file" accept="image/*" multiple style="display:none;" onchange="AdminApp.handleHotelImageUpload(this)">
+        </label>
+        <div class="thumb-row" id="hotelImgGrid"></div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="admin-panel" id="panel-gallery">
+      <div class="admin-card-form glass">
+        <h3>Upload Gallery Images & Videos</h3>
+        <p style="color:var(--muted);font-size:.85rem;margin-bottom:16px;">Uploaded media appears instantly on the public Gallery page.</p>
+        <label class="upload-drop">
+          ⬆ Click to upload photos or videos
+          <input type="file" accept="image/*,video/*" multiple style="display:none;" onchange="AdminApp.handleGalleryUpload(this)">
+        </label>
+        <div class="thumb-row" id="galleryAdminGrid"></div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="admin-panel" id="panel-reviews">
+      <div class="admin-card-form glass">
+        <h3 id="reviewFormTitle">Add Review</h3>
+        <form id="reviewForm">
+          <div class="form-grid">
+            <div class="field"><label>Customer Name *</label><input required name="name" type="text"></div>
+            <div class="field"><label>City *</label><input required name="city" type="text"></div>
+            <div class="field"><label>Rating</label>
+              <select name="rating"><option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option></select>
+            </div>
+            <div class="field full"><label>Review Text *</label><textarea required name="text" placeholder="What did the pilgrim say about their journey?"></textarea></div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Customer Photo</label>
+              <input type="file" accept="image/*" onchange="AdminApp.handleReviewPhoto(this)">
+              <div id="reviewPhotoPreview"></div>
+            </div>
+            <div class="field">
+              <label>Video Testimonial (optional)</label>
+              <input type="file" accept="video/*" onchange="AdminApp.handleReviewVideo(this)">
+              <div id="reviewVideoPreview"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:10px;">
+            <button type="submit" class="btn btn-gold">Save Review</button>
+            <button type="button" id="reviewResetBtn" class="btn btn-outline">Clear Form</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="admin-card-form glass">
+        <h3>All Reviews</h3>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Photo</th><th>Name</th><th>City</th><th>Rating</th><th>Video</th><th>Actions</th></tr></thead>
+            <tbody id="reviewsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKINGS -->
+    <section class="admin-panel" id="panel-bookings">
+      <div class="admin-card-form glass">
+        <h3>All Booking Requests</h3>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Name</th><th>Contact</th><th>Package</th><th>Travel Date</th><th>Travelers</th><th>Status</th><th></th></tr></thead>
+            <tbody id="bookingsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MESSAGES -->
+    <section class="admin-panel" id="panel-messages">
+      <div class="admin-card-form glass">
+        <h3>Contact Messages</h3>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Name</th><th>Contact</th><th>Subject</th><th>Message</th><th>Date</th><th></th></tr></thead>
+            <tbody id="messagesTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="admin-panel" id="panel-settings">
+      <div class="admin-card-form glass">
+        <h3>Website Settings</h3>
+        <form id="settingsForm">
+          <div class="form-grid">
+            <div class="field"><label>Site Name</label><input name="siteName" type="text"></div>
+            <div class="field"><label>Tagline</label><input name="tagline" type="text"></div>
+            <div class="field"><label>Phone Number</label><input name="phone" type="text"></div>
+            <div class="field"><label>Alternate Phone Number</label><input name="phone2" type="text"></div>
+            <div class="field"><label>Second Alternate Phone Number</label><input name="phone3" type="text"></div>
+            <div class="field"><label>WhatsApp Number (digits only, with country code)</label><input name="whatsapp" type="text"></div>
+            <div class="field"><label>Email</label><input name="email" type="email"></div>
+            <div class="field full"><label>Office Address</label><input name="address" type="text"></div>
+            <div class="field full"><label>Business Hours</label><input name="hours" type="text"></div>
+            <div class="field"><label>Instagram URL</label><input name="instagram" type="text"></div>
+            <div class="field"><label>Facebook URL</label><input name="facebook" type="text"></div>
+            <div class="field"><label>YouTube URL</label><input name="youtube" type="text"></div>
+          </div>
+          <button type="submit" class="btn btn-gold">Save Settings</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="admin-panel" id="panel-profile">
+      <div class="admin-card-form glass" style="max-width:440px;">
+        <h3>My Profile</h3>
+        <div class="field"><label>Username</label><input value="admin" disabled></div>
+        <div class="field"><label>Role</label><input value="Super Admin" disabled></div>
+        <div class="field"><label>New Password</label><input type="password" placeholder="Change password (demo only)"></div>
+        <button class="btn btn-gold" onclick="AM_UI.toast('Password updated (demo)')">Update Password</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+  // minimal UI init for toast only (no public header/footer on admin pages)
+  document.addEventListener('DOMContentLoaded', ()=>{});
+</script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

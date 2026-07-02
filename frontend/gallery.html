@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery | Al Mansuri Hind Tours and Travels</title>
+<meta name="description" content="Photos and videos from our Hajj & Umrah groups — Masjid Al Haram, Masjid Nabawi, Ziyarat sites and pilgrim moments.">
+<link rel="icon" href="assets/images/logo.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="gallery">
+
+<div id="site-header-root"></div>
+
+<section class="about-hero" style="padding-bottom:20px;">
+  <div class="pattern-bg"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal">Moments From The Journey</div>
+    <h1 class="reveal" style="font-size:clamp(2rem,4.6vw,3.2rem);">Gallery</h1>
+    <p class="reveal" style="max-width:600px;margin:16px auto 0;color:var(--ivory-dim);">Photos and videos from our pilgrim groups at the Haramain. New uploads from our team appear here automatically.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="gal-toolbar reveal">
+      <button class="chip active" data-gfilter="all">All</button>
+      <button class="chip" data-gfilter="image">Photos</button>
+      <button class="chip" data-gfilter="video">Videos</button>
+    </div>
+    <div class="masonry" id="galleryGrid"></div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="close-lb" id="lbClose">&times;</button>
+  <div id="lbContent"></div>
+</div>
+
+<div id="site-footer-root"></div>
+<div id="floaters-root"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+  AM_UI.initPage('gallery');
+
+  const grid = document.getElementById('galleryGrid');
+  const lightbox = document.getElementById('lightbox');
+  const lbContent = document.getElementById('lbContent');
+  document.getElementById('lbClose').addEventListener('click', ()=>lightbox.classList.remove('open'));
+  lightbox.addEventListener('click', (e)=>{ if(e.target===lightbox) lightbox.classList.remove('open'); });
+
+  function renderGallery(filter){
+    let items = AM.getGallery();
+    if(filter && filter !== 'all') items = items.filter(g=>g.type===filter);
+    grid.innerHTML = items.map(g => `
+      <div class="g-item reveal in" data-id="${g.id}">
+        ${g.type === 'video'
+          ? `<video src="${g.url}" muted playsinline></video><div class="play">▶</div><div class="g-badge">Video</div>`
+          : `<img src="${g.url}" alt="${g.caption||'Al Mansuri gallery photo'}" loading="lazy">`}
+      </div>`).join('');
+
+    grid.querySelectorAll('.g-item').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        const item = items.find(g=>g.id===el.getAttribute('data-id'));
+        lbContent.innerHTML = item.type==='video'
+          ? `<video src="${item.url}" controls autoplay style="max-width:90vw;max-height:80vh;"></video>`
+          : `<img src="${item.url}" alt="${item.caption||''}">`;
+        lightbox.classList.add('open');
+      });
+    });
+  }
+  renderGallery('all');
+  document.querySelectorAll('[data-gfilter]').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      document.querySelectorAll('[data-gfilter]').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      renderGallery(chip.getAttribute('data-gfilter'));
+    });
+  });
+</script>
+</body>
+</html>

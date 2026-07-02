@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews | Al Mansuri Hind Tours and Travels</title>
+<meta name="description" content="Read genuine reviews and watch video testimonials from pilgrims who travelled for Hajj & Umrah with Al Mansuri Hind Tours and Travels.">
+<link rel="icon" href="assets/images/logo.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="reviews">
+
+<div id="site-header-root"></div>
+
+<section class="about-hero" style="padding-bottom:20px;">
+  <div class="pattern-bg"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal">Pilgrim Voices</div>
+    <h1 class="reveal" style="font-size:clamp(2rem,4.6vw,3.2rem);">Reviews &amp; Testimonials</h1>
+    <p class="reveal" style="max-width:600px;margin:16px auto 0;color:var(--ivory-dim);">Genuine reviews from families and groups who travelled with us for Hajj and Umrah.</p>
+    <div class="reveal" style="margin-top:26px;display:flex;gap:10px;justify-content:center;align-items:center;">
+      <span class="stars" style="font-size:1.3rem;">★★★★★</span>
+      <span style="color:var(--ivory-dim);font-size:.9rem;" id="avgRatingText">4.9 out of 5 · based on pilgrim reviews</span>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="rev-grid" id="reviewsGrid"></div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="cta-banner reveal">
+      <div class="pattern-bg" style="opacity:.1;"></div>
+      <h2>Share your journey with us</h2>
+      <p>Travelled with Al Mansuri? We'd love to feature your experience — send us your feedback and photos.</p>
+      <div class="btns">
+        <a href="contact.html" class="btn btn-gold">Send Your Feedback</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer-root"></div>
+<div id="floaters-root"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+  AM_UI.initPage('reviews');
+  const reviews = AM.getReviews();
+  document.getElementById('reviewsGrid').innerHTML = reviews.map(r => `
+    <div class="rev-card glass reveal in">
+      <div class="rev-top">
+        <img src="${r.photo}" alt="${r.name}">
+        <div><div class="rev-name">${r.name}</div><div class="rev-city">${r.city}</div></div>
+      </div>
+      <div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+      <p class="rev-text" style="margin-top:10px;">"${r.text}"</p>
+      ${r.video ? `<div class="rev-video"><video src="${r.video}" controls style="width:100%;"></video></div>` : ''}
+    </div>`).join('');
+
+  if(reviews.length){
+    const avg = (reviews.reduce((s,r)=>s+r.rating,0)/reviews.length).toFixed(1);
+    document.getElementById('avgRatingText').textContent = `${avg} out of 5 · based on ${reviews.length} pilgrim reviews`;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umrah Packages | Al Mansuri Hind Tours and Travels</title>
+<meta name="description" content="Browse Umrah packages with hotel details, flight & bus info, meals, visa, guide, Ziyarat, day-wise itinerary and instant Book Now.">
+<link rel="icon" href="assets/images/logo.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="umrah">
+
+<div id="site-header-root"></div>
+
+<section class="about-hero" style="padding-bottom:20px;">
+  <div class="pattern-bg"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal">Umrah Packages</div>
+    <h1 class="reveal" style="font-size:clamp(2rem,4.6vw,3.2rem);">Choose your Umrah journey</h1>
+    <p class="reveal" style="max-width:600px;margin:16px auto 0;color:var(--ivory-dim);">Every package includes flights, Haram-facing hotels, visa, meals, guide and full Ziyarat. Tap a card to see the complete day-wise itinerary.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="pkg-toolbar reveal">
+      <button class="chip active" data-filter="all">All Packages</button>
+      <button class="chip" data-filter="budget">Under ₹1,00,000</button>
+      <button class="chip" data-filter="premium">Premium</button>
+      <button class="chip" data-filter="5star">5-Star Hotels</button>
+    </div>
+    <div class="pkg-grid" id="pkgGrid"></div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="cta-banner reveal">
+      <div class="pattern-bg" style="opacity:.1;"></div>
+      <h2>Can't find the right fit?</h2>
+      <p>Tell us your budget, dates and group size — we'll tailor a private Umrah package for you.</p>
+      <div class="btns">
+        <a href="contact.html" class="btn btn-gold">Request Custom Package</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer-root"></div>
+<div id="floaters-root"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/packages-render.js"></script>
+<script>
+  AM_UI.initPage('umrah');
+  initPackagesPage('umrah');
+</script>
+</body>
+</html>

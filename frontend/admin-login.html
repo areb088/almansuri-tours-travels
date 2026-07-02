@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | Al Mansuri Hind Tours and Travels</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/images/logo.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="auth-shell">
+  <div class="pattern-bg"></div>
+  <div class="star-field" id="loginStars"></div>
+  <div class="auth-card glass reveal in">
+    <img class="logo" src="assets/images/logo.png" alt="Al Mansuri logo">
+    <h2>Admin Panel</h2>
+    <div class="sub">Al Mansuri Hind Tours and Travels — Staff Access Only</div>
+    <form id="loginForm">
+      <div class="field" style="text-align:left;">
+        <label>Username</label>
+        <input required name="username" type="text" autocomplete="username" placeholder="admin">
+      </div>
+      <div class="field" style="text-align:left;">
+        <label>Password</label>
+        <input required name="password" type="password" autocomplete="current-password" placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn btn-gold btn-block" style="margin-top:6px;">Sign In</button>
+      <div class="auth-error" id="loginError">Incorrect username or password. Please try again.</div>
+    </form>
+    <div class="auth-hint">Demo credentials — Username: <b>admin</b> &nbsp;·&nbsp; Password: <b>AlMansuri@2026</b></div>
+    <div class="auth-hint"><a href="index.html" style="color:var(--gold-light);">← Back to website</a></div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script>
+  document.querySelectorAll('.star-field').forEach(el=>{
+    let html=''; for(let i=0;i<40;i++){ html+=`<span style="top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${(Math.random()*5).toFixed(2)}s"></span>`; }
+    el.innerHTML = html;
+  });
+
+  if(AM.isLoggedIn()){ window.location.href = 'admin-dashboard.html'; }
+
+  document.getElementById('loginForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const ok = AM.login(fd.get('username').trim(), fd.get('password'));
+    if(ok){ window.location.href = 'admin-dashboard.html'; }
+    else{ document.getElementById('loginError').classList.add('show'); }
+  });
+</script>
+</body>
+</html>

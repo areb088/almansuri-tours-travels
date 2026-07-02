@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hajj Packages | Al Mansuri Hind Tours and Travels</title>
+<meta name="description" content="Browse Hajj packages with hotel details, flight & bus info, meals, visa, guide, Ziyarat, day-wise itinerary and instant Book Now.">
+<link rel="icon" href="assets/images/logo.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="hajj">
+
+<div id="site-header-root"></div>
+
+<section class="about-hero" style="padding-bottom:20px;">
+  <div class="pattern-bg"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal">Hajj Packages</div>
+    <h1 class="reveal" style="font-size:clamp(2rem,4.6vw,3.2rem);">Choose your Hajj journey</h1>
+    <p class="reveal" style="max-width:600px;margin:16px auto 0;color:var(--ivory-dim);">Every Hajj package includes Ministry visa coordination, Mina/Arafat/Muzdalifah arrangements, flights, hotels, meals, guide and full Ziyarat. Tap a card for the complete day-wise itinerary.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="pkg-toolbar reveal">
+      <button class="chip active" data-filter="all">All Packages</button>
+      <button class="chip" data-filter="hajjeco">Economy</button>
+      <button class="chip" data-filter="premium">VIP / Premium</button>
+      <button class="chip" data-filter="5star">5-Star Hotels</button>
+    </div>
+    <div class="pkg-grid" id="pkgGrid"></div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="cta-banner reveal">
+      <div class="pattern-bg" style="opacity:.1;"></div>
+      <h2>Planning to travel with family?</h2>
+      <p>Tell us your group size and preferences — we'll tailor a private Hajj package including Mahram arrangements.</p>
+      <div class="btns">
+        <a href="contact.html" class="btn btn-gold">Request Custom Hajj Package</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer-root"></div>
+<div id="floaters-root"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/packages-render.js"></script>
+<script>
+  AM_UI.initPage('hajj');
+  initPackagesPage('hajj');
+</script>
+</body>
+</html>
